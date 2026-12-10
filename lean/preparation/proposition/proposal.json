@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, let $a(n)$ count the arrays $A=(A_{i,j})$ with $0\\le i<n$, $j\\in\\{0,1\\}$ and entries in $\\{0,1,\\ldots,7\\}$.",
+      "id": "array-domain",
+      "lean_fragment": "def Hardin233196.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 2 → Fin 8 => Hardin233196.Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $A_{0,0}=0$.",
+      "id": "top-left-zero",
+      "lean_fragment": "∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each horizontal, vertical or antidiagonal bond, the two entries $u,v$ must obey $u\\ne v$ and $u+v\\ne 7$.",
+      "id": "bond-compatibility",
+      "lean_fragment": "def Hardin233196.rowLegal (c : Hardin233196.Row) : Prop := c 0 ≠ c 1 ∧ (c 0).val + (c 1).val ≠ 7\n\ndef Hardin233196.bonds (c d : Hardin233196.Row) : Prop :=\n  (∀ j : Fin 2, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (c 1 ≠ d 0 ∧ (c 1).val + (d 0).val ≠ 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds are $(i,0)$–$(i,1)$ for every row and $(i,j)$–$(i+1,j)$ for both columns and $(i,1)$–$(i+1,0)$ whenever $i+1<n$.",
+      "id": "bond-geometry",
+      "lean_fragment": "(∀ i, Hardin233196.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n), Hardin233196.bonds (fun j => A (i, j))\n      (fun j => A (⟨i.val + 1, h⟩, j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use row-major order (increasing row, then increasing column).",
+      "id": "row-major-order",
+      "lean_fragment": "∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every occurrence of a colour in $\\{2,3,4,5,6\\}$ must have an earlier $1$",
+      "id": "earlier-one",
+      "lean_fragment": "((f i j = 2 ∨ f i j = 3 ∨ f i j = 4 ∨ f i j = 5 ∨ f i j = 6) →\n    s.1 = true ∨ Hardin233196.prior f i j 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every occurrence in $\\{3,4,5\\}$ an earlier $2$",
+      "id": "earlier-two",
+      "lean_fragment": "((f i j = 3 ∨ f i j = 4 ∨ f i j = 5) → s.2.1 = true ∨ Hardin233196.prior f i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every $4$ an earlier $3$. Colours need only occur if required by these rules.",
+      "id": "earlier-three",
+      "lean_fragment": "(f i j = 4 → s.2.2 = true ∨ Hardin233196.prior f i j 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(0)=0$ in accordance with the positive-height indexing and the top-left-cell requirement.",
+      "id": "height-zero",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Barker's conjecture that the ordinary generating function for these normalized colourings is\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-17x+40x^2)}{(1-4x)(1-16x)}.$$\nEquivalently, as the denominator has constant coefficient $1$, prove the formal power series identity over $\\mathbb{Z}$\n$$(1-4x)(1-16x)\\sum_{n\\ge 0}a(n)x^n=x(1-17x+40x^2).$$",
+      "id": "series-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 4 * X) * (1 - 16 * X) * (PowerSeries.mk fun n => (Hardin233196.a n : ℤ)) =\n    X * (1 - 17 * X + 40 * X ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-343d743cb4d8e555ac0fefb5828bdd744e27393b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives a single identity of integer formal power series for the literal finite count with the top-left normalization, three bond directions and row-major precedence.",
+      "credit": "R. H. Hardin defined OEIS A233196 in 2013. Colin Barker proposed the generating function on 10 October 2018. The fixed TrureTuring declaration proves the all-height identity.",
+      "motivation": "An exact ordinary generating function determines the count of the two-column arrays at every height and explains the empirical recurrence in OEIS A233196.",
+      "statement": "Prove Barker's conjecture that the ordinary generating function for these normalized colourings is\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-17x+40x^2)}{(1-4x)(1-16x)}.$$\nEquivalently, as the denominator has constant coefficient $1$, prove the formal power series identity over $\\mathbb{Z}$\n$$(1-4x)(1-16x)\\sum_{n\\ge 0}a(n)x^n=x(1-17x+40x^2).$$",
+      "title": "Barker’s OEIS A233196 generating-function conjecture for two-column eight-colour arrays"
+    },
+    "zh": {
+      "contribution": "用整系数形式幂级数恒等式表述原计数，逐项保留左上角为零、三类邻接边和行优先颜色先后规则。",
+      "credit": "R. H. Hardin 于 2013 年定义 OEIS A233196 的计数。Colin Barker 于 2018 年 10 月 10 日提出生成函数猜想。固定的 TrureTuring 声明证明了适用于所有高度的恒等式。",
+      "motivation": "精确的普通生成函数确定每个高度的两列数组计数，并给出 OEIS A233196 中记录的经验递推关系。",
+      "statement": "证明 Barker 的猜想，即这些归一化着色计数的普通生成函数为\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-17x+40x^2)}{(1-4x)(1-16x)}.$$\n等价地，由于分母的常数项为 $1$，证明 $\\mathbb{Z}$ 上的形式幂级数恒等式\n$$(1-4x)(1-16x)\\sum_{n\\ge 0}a(n)x^n=x(1-17x+40x^2).$$",
+      "title": "Barker 的 OEIS A233196 猜想：两列八色互补色排斥数组的生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131535-EBDF-BarkerA233196TwoColumnEightColourGF",
+  "review_scope": {
+    "boundary_cases": "The corner condition forces the zero count at height zero. Height one retains its horizontal bond, while cross-row constraints first apply at height two.",
+    "correspondence": {
+      "conclusion": "The integral formal power series with these counts satisfies the exact denominator-cleared equality from Barker's rational generating function.",
+      "correspondence": "Each finite array and its literal Lean representation describe the same assignment and satisfy the same filter. The denominator is invertible with constant coefficient one.",
+      "definitions": "Each array is a map from a bounded row and a two-element column index to one of eight labels. The order is lexicographic with the row compared first.",
+      "hypotheses": "The filter combines a zero top-left colour, the three specified directions of bond exclusion and the three conditional predecessor rules.",
+      "reviewer": "site-review-pPAizio-PhwgmJ0yjYuX9l40UMnTGrVCpx-KTO4-nPs",
+      "scope": "The statement covers every height for the fixed width and colour set of A233196. Hardin defined the count and Barker conjectured its generating function.",
+      "source_statement": "OEIS A233196 NAME, OFFSET and Colin Barker's first conjecture in FORMULA specify the normalized width-two count and its ordinary generating function."
+    },
+    "dependencies": "The target imports Mathlib. Its finite count uses Fin and Finset, and the identity uses integer formal power series. The fixed TrureTuring theorem is used by the proof candidate.",
+    "domains": "Heights are natural in Lean and the OEIS sequence starts at one. Rows and columns are zero-based, labels are in Fin 8, and coefficients are integers.",
+    "nonvacuity": "The row with entries zero and one satisfies all positive-height conditions for n=1 and realizes the first displayed count.",
+    "preparer": "site-publication-343d743cb4d8e555ac0fefb5828bdd744e27393b",
+    "reviewer": "site-review-pPAizio-PhwgmJ0yjYuX9l40UMnTGrVCpx-KTO4-nPs",
+    "source_sha256": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0",
+    "target_digest": "3af5e38258d0fc71c4dc6a8d1ec89343eee527a1a2887ee39d98c74945451b94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233196, NAME and OFFSET (count and indexing), FORMULA, first formula in the conjectures of Colin Barker dated 10 October 2018.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the count in 2013 and recorded an empirical recurrence. Colin Barker proposed the generating function on 10 October 2018. The fixed TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233196Strip.result establishes the full generating-function identity for the original normalized finite count, with height zero assigned count zero. The archive reports a kernel-checked proof.",
+    "revision": "343d743cb4d8e555ac0fefb5828bdd744e27393b",
+    "sha256": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0"
+  },
+  "source_digest": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0",
+  "sources": {
+    "README.md": {
+      "sha256": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin233196.Seen := Bool × Bool × Bool\n\nabbrev Hardin233196.WidthRow (k : ℕ) := Fin k → Fin 8\n\ndef Hardin233196.prior {k : ℕ} {n : ℕ} (f : Fin n → Hardin233196.WidthRow k)\n    (i : Fin n) (j : Fin k) (d : Fin 8) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ninstance Hardin233196.instDecidablePrior {k : ℕ} {n : ℕ} (f : Fin n → Hardin233196.WidthRow k)\n    (i : Fin n) (j : Fin k) (d : Fin 8) :\n    Decidable (Hardin233196.prior f i j d) := inferInstanceAs (Decidable (∃ _ _, _ ∧ _))\n\ndef Hardin233196.widthNormal {k : ℕ} {n : ℕ} (s : Hardin233196.Seen) (f : Fin n → Hardin233196.WidthRow k) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4 ∨ f i j = 5 ∨ f i j = 6) →\n    s.1 = true ∨ Hardin233196.prior f i j 1) ∧\n    ((f i j = 3 ∨ f i j = 4 ∨ f i j = 5) → s.2.1 = true ∨ Hardin233196.prior f i j 2) ∧\n    (f i j = 4 → s.2.2 = true ∨ Hardin233196.prior f i j 3)\n\ninstance Hardin233196.widthInstDecidableNormal {k : ℕ} {n : ℕ} (s : Hardin233196.Seen) (f : Fin n → Hardin233196.WidthRow k) :\n    Decidable (Hardin233196.widthNormal s f) :=\n  inferInstanceAs (Decidable (∀ _ _, (_ → _) ∧ (_ → _) ∧ (_ → _)))\n\nabbrev Hardin233196.Row := Fin 2 → Fin 8\n\ndef Hardin233196.rowLegal (c : Hardin233196.Row) : Prop := c 0 ≠ c 1 ∧ (c 0).val + (c 1).val ≠ 7\n\ndef Hardin233196.bonds (c d : Hardin233196.Row) : Prop :=\n  (∀ j : Fin 2, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (c 1 ≠ d 0 ∧ (c 1).val + (d 0).val ≠ 7)\n\nprivate instance Hardin233196.instDecidableRowLegal (c : Hardin233196.Row) : Decidable (Hardin233196.rowLegal c) :=\n  inferInstanceAs (Decidable (_ ∧ _))\nprivate instance Hardin233196.instDecidableBonds (c d : Hardin233196.Row) : Decidable (Hardin233196.bonds c d) :=\n  inferInstanceAs (Decidable ((∀ _, _ ∧ _) ∧ (_ ∧ _)))\n\ndef Hardin233196.Legal {n : ℕ} (A : Fin n × Fin 2 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, Hardin233196.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n), Hardin233196.bonds (fun j => A (i, j))\n      (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    Hardin233196.widthNormal (false, false, false) (fun i j => A (i, j))\n\nprivate instance Hardin233196.instDecidableLegal {n : ℕ} (A : Fin n × Fin 2 → Fin 8) :\n    Decidable (Hardin233196.Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))\n\ndef Hardin233196.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 2 → Fin 8 => Hardin233196.Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 4 * X) * (1 - 16 * X) * (PowerSeries.mk fun n => (Hardin233196.a n : ℤ)) =\n    X * (1 - 17 * X + 40 * X ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "3af5e38258d0fc71c4dc6a8d1ec89343eee527a1a2887ee39d98c74945451b94"
+  },
+  "target_id": "proposition"
+}
