@@ -24,6 +24,30 @@
           "value": "精确的普通生成函数确定每个高度的归一化数组计数，并给出条目中的经验递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "The corner condition forces the zero count at height zero. Height one retains its horizontal bond, while cross-row constraints first apply at height two.",
+        "correspondence": {
+          "conclusion": "The integral formal power series with these counts satisfies the exact denominator-cleared equality from Barker's rational generating function.",
+          "correspondence": "Each finite array and its literal Lean representation describe the same assignment and satisfy the same filter. The denominator is invertible with constant coefficient one.",
+          "definitions": "Each array is a map from a bounded row and a two-element column index to one of eight labels. The order is lexicographic with the row compared first.",
+          "hypotheses": "The filter combines a zero top-left colour, the three specified directions of bond exclusion and the three conditional predecessor rules.",
+          "reviewer": "site-review-pPAizio-PhwgmJ0yjYuX9l40UMnTGrVCpx-KTO4-nPs",
+          "scope": "The statement covers every height for the fixed width and colour set of A233196. Hardin defined the count and Barker conjectured its generating function.",
+          "source_statement": "OEIS A233196 NAME, OFFSET and Colin Barker's first conjecture in FORMULA specify the normalized width-two count and its ordinary generating function."
+        },
+        "dependencies": "The target imports Mathlib. Its finite count uses Fin and Finset, and the identity uses integer formal power series. The fixed TrureTuring theorem is used by the proof candidate.",
+        "domains": "Heights are natural in Lean and the OEIS sequence starts at one. Rows and columns are zero-based, labels are in Fin 8, and coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "8a98cb7fe24b812a896834939778ac60264429f8011c9ced14533b73e0a209a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "529617dbd3e95632afef966e9f0e02e1a864b2bf493c4195259f0488d6434cc5"
+        },
+        "nonvacuity": "The row with entries zero and one satisfies all positive-height conditions for n=1 and realizes the first displayed count.",
+        "preparer": "site-publication-343d743cb4d8e555ac0fefb5828bdd744e27393b",
+        "reviewer": "site-review-pPAizio-PhwgmJ0yjYuX9l40UMnTGrVCpx-KTO4-nPs",
+        "source_sha256": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0",
+        "target_digest": "3af5e38258d0fc71c4dc6a8d1ec89343eee527a1a2887ee39d98c74945451b94"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "343d743cb4d8e555ac0fefb5828bdd744e27393b",
         "sha256": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3af5e38258d0fc71c4dc6a8d1ec89343eee527a1a2887ee39d98c74945451b94"
     }
   }
