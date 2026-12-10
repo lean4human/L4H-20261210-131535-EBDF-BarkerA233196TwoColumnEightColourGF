@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131535-EBDF-BarkerA233196TwoColumnEightColourGF",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Barker's conjecture that the ordinary generating function for these normalized colourings is\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-17x+40x^2)}{(1-4x)(1-16x)}.$$\nEquivalently, as the denominator has constant coefficient $1$, prove the formal power series identity over $\\mathbb{Z}$\n$$(1-4x)(1-16x)\\sum_{n\\ge 0}a(n)x^n=x(1-17x+40x^2).$$",
+          "title": "Barker’s OEIS A233196 generating-function conjecture for two-column eight-colour arrays",
+          "value": "An exact ordinary generating function determines the normalized array counts for every height and recovers the empirical recurrence recorded in the entry."
+        },
+        "zh": {
+          "statement": "证明 Barker 的猜想，即这些归一化着色计数的普通生成函数为\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-17x+40x^2)}{(1-4x)(1-16x)}.$$\n等价地，由于分母的常数项为 $1$，证明 $\\mathbb{Z}$ 上的形式幂级数恒等式\n$$(1-4x)(1-16x)\\sum_{n\\ge 0}a(n)x^n=x(1-17x+40x^2).$$",
+          "title": "Barker 的 OEIS A233196 猜想：两列八色互补色排斥数组的生成函数",
+          "value": "精确的普通生成函数确定每个高度的归一化数组计数，并给出条目中的经验递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233196, NAME and OFFSET (count and indexing), FORMULA, first formula in the conjectures of Colin Barker dated 10 October 2018.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the count in 2013 and recorded an empirical recurrence. Colin Barker proposed the generating function on 10 October 2018. The fixed TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233196Strip.result establishes the full generating-function identity for the original normalized finite count, with height zero assigned count zero. The archive reports a kernel-checked proof.",
+        "revision": "343d743cb4d8e555ac0fefb5828bdd744e27393b",
+        "sha256": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0"
+      },
+      "state": "preparing",
+      "target_digest": "3af5e38258d0fc71c4dc6a8d1ec89343eee527a1a2887ee39d98c74945451b94"
+    }
+  }
 }
