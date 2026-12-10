@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one still has two cells. The height-zero convention follows from the corner filter and is recorded separately.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality of that filter is the sequence term a(n) for the given height.",
+      "definitions": "Fin n indexes the rows from zero, Fin 2 indexes exactly two columns and Fin 8 gives the literal colour labels zero through seven.",
+      "dependencies": "Finite function enumeration and Finset.card in Mathlib supply the finite counting operation.",
+      "hypotheses": "Hardin233196.Legal is the filter applied uniformly to each array in the full function space at the selected height.",
+      "nonvacuity": "The height-one row with entries zero and one is a legal assignment and contributes to the count.",
+      "quantifiers": "Each positive height is covered and every assignment of colours to the indexed grid is considered before filtering.",
+      "scope_and_credit": "OEIS A233196 NAME and OFFSET give the domain and indexing of Hardin's count at width two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive height the first row exists uniquely. At zero height Fin 0 cannot supply a witness.",
+      "clause": "top-left-zero",
+      "conclusion": "The existential in Legal enforces exactly the stated corner normalization.",
+      "definitions": "An index of Fin n with value zero is the first row and 0 in Fin 2 is the first column.",
+      "dependencies": "The corner predicate uses the finite row and column types and the zero element of Fin 8.",
+      "hypotheses": "The top-left entry in that row is required to equal the actual colour zero in Fin 8.",
+      "nonvacuity": "The legal one-row array with entries zero and one meets the top-left condition.",
+      "quantifiers": "For every legal array there must be a row index whose natural value is zero.",
+      "scope_and_credit": "The corner requirement comes from Hardin's NAME clause for OEIS A233196.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The horizontal test still applies for height one. The adjacent-row tests require that a next row exist.",
+      "clause": "bond-compatibility",
+      "conclusion": "The conjunction excludes equal endpoints and pairs whose ordinary integer sum is seven.",
+      "definitions": "Endpoint inequality is in Fin 8, while .val converts the labels to naturals for the ordinary sum.",
+      "dependencies": "The colour bounds from Fin 8 justify reading u+v=7 as v=7-u without modular arithmetic.",
+      "hypotheses": "The source excludes values equal to an endpoint and values equal to its complement seven minus that endpoint.",
+      "nonvacuity": "Colours zero and one form a permitted pair. A pair with colours zero and seven fails the complement test.",
+      "quantifiers": "Both exclusions are required on every bond of each of the three listed directions.",
+      "scope_and_credit": "This is the complement-pair exclusion in Hardin's OEIS A233196 count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row still has a horizontal edge and supplies no outgoing edge to a nonexistent successor.",
+      "clause": "bond-geometry",
+      "conclusion": "Each horizontal, vertical and antidiagonal edge listed in the manuscript is constrained by the correct endpoint test.",
+      "definitions": "Within bonds, the first conjunct fixes the column in each vertical pair and the second joins upper right to lower left.",
+      "dependencies": "Legal applies rowLegal and bonds to rows of the same array using the bounded successor index.",
+      "hypotheses": "The successor exists exactly when i.val + 1 < n and supplies the second row used by bonds.",
+      "nonvacuity": "The one-row count uses the horizontal edge, and height two already includes the vertical and antidiagonal edges.",
+      "quantifiers": "The horizontal test quantifies all rows. The vertical and antidiagonal tests quantify all rows with a successor.",
+      "scope_and_credit": "The three directions are stated in Hardin's NAME and the antidiagonal endpoints are explicit in Problems/hardin233196.md.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no earlier position. Earlier columns in the same row are allowed witnesses.",
+      "clause": "row-major-order",
+      "conclusion": "The order used by all three normalization clauses is the strict row-major order in the source.",
+      "definitions": "The disjunction compares row indices first, then column indices when the rows coincide.",
+      "dependencies": "Hardin233196.prior uses the linear orders on the two corresponding Fin types.",
+      "hypotheses": "An earlier witness must contain the precise predecessor colour d and have a strictly smaller row-major index.",
+      "nonvacuity": "The zero-one first row passes the precedence checks, and its left cell is earlier than its right cell.",
+      "quantifiers": "The existence of an earlier cell is checked separately for every cell at which a precedence rule applies.",
+      "scope_and_credit": "The NAME explicitly says row major order for the normalization of the colour labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no listed label occurs, this implication holds. At the first cell there can be no earlier witness.",
+      "clause": "earlier-one",
+      "conclusion": "Every occurrence of a listed label has a strictly earlier occurrence of colour one.",
+      "definitions": "The antecedent enumerates the five labels 2, 3, 4, 5 and 6, and prior searches for the label 1.",
+      "dependencies": "The test uses widthNormal and the strict row-major witness defined by Hardin233196.prior.",
+      "hypotheses": "Legal initializes the first seen flag to false, so the predecessor must be witnessed inside the grid.",
+      "nonvacuity": "The legal row with labels zero and one shows that a valid array may omit all five triggering labels.",
+      "quantifiers": "The surrounding universal quantifier applies the implication to every row and column of the array.",
+      "scope_and_credit": "The five triggering labels and their predecessor are the first precedence rule of Hardin's NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An array without those three labels incurs no obligation to introduce colour two from this implication.",
+      "clause": "earlier-two",
+      "conclusion": "An occurrence of any of the three listed labels requires an earlier two in addition to its other applicable rules.",
+      "definitions": "The trigger is the disjunction of colours three, four and five, and the witness has colour two.",
+      "dependencies": "The test shares Hardin233196.prior and is conjoined with the preceding and following normalization conditions.",
+      "hypotheses": "The second seen flag is initially false and each witness has to precede the cell in row-major order.",
+      "nonvacuity": "The legal first row zero-one can be followed by two-three, so this condition can be active on a legal array.",
+      "quantifiers": "The middle implication is part of the same universal condition on every cell.",
+      "scope_and_credit": "Hardin's NAME explicitly gives colour two as a predecessor of three, four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Omitting colour four leaves this implication satisfied without an occurrence of colour three.",
+      "clause": "earlier-three",
+      "conclusion": "Every four has an earlier three, and the conjunction keeps the earlier one and two requirements active as well.",
+      "definitions": "The trigger is equality with four, and the row-major witness must carry the actual colour three.",
+      "dependencies": "The third component of Seen and Hardin233196.prior implement this implication inside widthNormal.",
+      "hypotheses": "Legal initializes the third flag to false, so the witness must occur at an earlier array position.",
+      "nonvacuity": "The one-row zero-one example is legal without colours three and four, as allowed by the conditional rules.",
+      "quantifiers": "Every cell carrying colour four is subject to this implication together with the first two implications.",
+      "scope_and_credit": "Hardin's NAME specifies three before four. The archived statement echo confirms that colours may be omitted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty array fails the corner condition. The first OEIS term is a(1)=1 as indicated by OFFSET and DATA.",
+      "clause": "height-zero",
+      "conclusion": "The filter has no members at zero height, so its cardinality supplies a zero constant coefficient.",
+      "definitions": "At height zero, the corner conjunct quantifies over Fin 0 and hence fails for every candidate array.",
+      "dependencies": "Hardin233196.a counts the filter with Legal, and PowerSeries.mk uses a(n) for every coefficient.",
+      "hypotheses": "An array counted by a(n) has to supply the first row even when the other conditions are vacuous.",
+      "nonvacuity": "The height-one example zero-one shows that the zero convention does not erase the positive-height count.",
+      "quantifiers": "The source starts at height one, and Lean includes the zero coefficient in its series over all natural indices.",
+      "scope_and_credit": "The zero coefficient follows from Hardin's corner requirement and extends the positive-height OEIS indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coefficient is zero by Legal. OEIS DATA starts with 1, 3 and 36 at heights one, two and three.",
+      "clause": "series-identity",
+      "conclusion": "Multiplication by this unit gives the positive equality in wishpool_target_prop with the exact Barker numerator and factors.",
+      "definitions": "PowerSeries.mk casts the finite counts to integers and installs them as coefficients at their natural indices.",
+      "dependencies": "Mathlib supplies the integer power series operations. The comparison uses the literal finite count defined in Target.",
+      "hypotheses": "The denominator (1-4x)(1-16x) has constant coefficient one and is a unit over the integer formal power series ring.",
+      "nonvacuity": "The concrete nonempty first-height count produces a positive linear coefficient in the proposed series.",
+      "quantifiers": "Equality of the formal series covers every coefficient, including the zero term and every positive height.",
+      "scope_and_credit": "Barker dated the conjecture 10 October 2018 in OEIS FORMULA. The fixed TrureTuring result proves this entire equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "529617dbd3e95632afef966e9f0e02e1a864b2bf493c4195259f0488d6434cc5",
+  "repository": "lean4human/L4H-20261210-131535-EBDF-BarkerA233196TwoColumnEightColourGF",
+  "reviewer_operation": "site-review-pPAizio-PhwgmJ0yjYuX9l40UMnTGrVCpx-KTO4-nPs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A233196 NAME, positive OFFSET and Barker generating-function line in FORMULA are covered by the clauses below. The clauses account for the bounded arrays, the initial corner, each bond direction and exclusion, the strict row-major order, the three conditional predecessor rules, the zero constant term and the equality of all coefficients. The other formulas in A233196 determine the same sequence with its stated initial data and do not enlarge the target.",
+  "source_digest": "96ae9a5b76908da37e6496d102aa3a96464c91be6e00c5976391613e9eaec0f0",
+  "target_id": "proposition"
+}
